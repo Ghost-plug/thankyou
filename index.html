@@ -1,7 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
+  <!-- ============================================================
+       THEME SYNC — must be first in <head>, before any CSS paint.
+       Reads the theme preference saved by index.html in localStorage
+       and applies it instantly so there is no flash of wrong theme.
+       Falls back to dark if no preference has been saved.
+       ============================================================ -->
+  <script>
+    (function () {
+      var saved = localStorage.getItem('theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', saved);
+    })();
+  </script>
+
   <!-- ============================================================
        SEO & META
        ============================================================ -->
@@ -26,20 +39,40 @@
        CSS CUSTOM PROPERTIES — exact mirror of portfolio palette
        ============================================================ */
     :root {
-      --bg:             #0F0F0E;
-      --bg-card:        #1A1A18;
-      --border:         rgba(255, 255, 255, 0.07);
+      /* Shared across both themes */
       --accent:         #C8A96E;
       --accent-muted:   #a8884e;
       --accent-faint:   rgba(200, 169, 110, 0.10);
       --accent-glow:    rgba(200, 169, 110, 0.18);
-      --text-primary:   #F0EDE8;
-      --text-secondary: #9A9589;
-      --text-muted:     #5A5650;
       --font-display:   'Playfair Display', Georgia, serif;
       --font-body:      'DM Sans', system-ui, sans-serif;
       --ease-expo:      cubic-bezier(0.16, 1, 0.3, 1);
       --ease-smooth:    cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    /* DARK THEME — matches main portfolio dark mode */
+    [data-theme="dark"] {
+      --bg:             #0F0F0E;
+      --bg-card:        #1A1A18;
+      --border:         rgba(255, 255, 255, 0.07);
+      --text-primary:   #F0EDE8;
+      --text-secondary: #9A9589;
+      --text-muted:     #5A5650;
+    }
+
+    /* LIGHT THEME — matches main portfolio light mode */
+    [data-theme="light"] {
+      --bg:             #F7F4EF;
+      --bg-card:        #FFFFFF;
+      --border:         rgba(0, 0, 0, 0.08);
+      --text-primary:   #1A1916;
+      --text-secondary: #6B6560;
+      --text-muted:     #A8A29E;
+    }
+
+    /* Smooth theme transition on page load */
+    html {
+      transition: background-color 0.35s ease, color 0.35s ease;
     }
 
     /* ============================================================
